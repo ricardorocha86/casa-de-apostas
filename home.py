@@ -179,9 +179,10 @@ with st.expander("🎲 Distribuições de Probabilidade Utilizadas", expanded=Fa
     Principais distribuições que moldam a simulação:
 
     -   **Resultados dos Jogos (Futebol):**
-        *   $P(\text{Vitória}) \sim \text{Uniforme}(0.05,\ 0.70)$
-        *   $P(\text{Empate}) \sim \text{Uniforme}(0.10,\ 0.25)$
-        *   $P(\text{Derrota}) = 1 - P(\text{Vitória}) - P(\text{Empate})$
+        *   $P(\text{Empate}) \sim \text{Uniforme}(0.15,\ 0.30)$
+        *   $P(\text{Favorito}) \sim \text{Uniforme}(0.50,\ 0.65)$
+        *   $P(\text{Azarão}) = 1 - P(\text{Favorito}) - P(\text{Empate})$, sempre entre 0.05 e 0.35
+        *   O favorito é o mandante ou o visitante com probabilidade 1/2
 
     -   **Decisão de Apostar na Rodada (por Usuário):**
         *   Modelo: Bernoulli $X \sim \text{Bernoulli}(p)$, em que $p$ é a probabilidade de decidir apostar (do perfil).

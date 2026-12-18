@@ -18,6 +18,11 @@ TIMES_BRASILEIROS = [
 ]
 NUM_JOGOS_RODADA = len(TIMES_BRASILEIROS) // 2  # Todos os times jogam em toda rodada
 
+# Probabilidades reais dos jogos (ver gerar_probabilidades_futebol)
+PROB_EMPATE = (0.15, 0.30)
+PROB_FAVORITO = (0.50, 0.65)
+PROB_FAVORITO_MANDANTE = 0.5
+
 # Estratégia: em qual resultado do jogo sorteado o usuário aposta
 #   Favorito → menor odd ou intermediária | Aleatório → qualquer resultado | Zebra → intermediária ou maior odd
 ESTRATEGIAS = ["Favorito", "Aleatório", "Zebra"]
@@ -40,14 +45,17 @@ def perfis_config_padrao():
 def gerar_probabilidades_futebol():
     """
     Probabilidades (Vitória, Empate, Derrota) do mandante:
-    - Vitória ~ U(0.05, 0.70)
-    - Empate ~ U(0.10, 0.25)
-    - Derrota = 1 - Vitória - Empate (sempre >= 0.05 com esses intervalos)
+    - Empate ~ U(0.15, 0.30)
+    - Favorito ~ U(0.50, 0.65)
+    - Azarão = 1 - Favorito - Empate (sempre entre 0.05 e 0.35, logo nunca acima do favorito)
+    - O favorito é o mandante com probabilidade 0.5 (sem vantagem de mando)
     """
-    prob_vitoria = round(random.uniform(0.05, 0.70), 2)
-    prob_empate = round(random.uniform(0.10, 0.25), 2)
-    prob_derrota = round(1.0 - prob_vitoria - prob_empate, 2)
-    return [prob_vitoria, prob_empate, prob_derrota]
+    prob_empate = round(random.uniform(*PROB_EMPATE), 2)
+    prob_favorito = round(random.uniform(*PROB_FAVORITO), 2)
+    prob_azarao = round(1.0 - prob_favorito - prob_empate, 2)
+    if random.random() < PROB_FAVORITO_MANDANTE:
+        return [prob_favorito, prob_empate, prob_azarao]
+    return [prob_azarao, prob_empate, prob_favorito]
 
 
 def calcular_odds_casa(probabilidades_reais, margem_casa):
